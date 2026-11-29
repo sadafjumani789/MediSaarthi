@@ -1,0 +1,24 @@
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      DB_PATH: data/medisaarthi.db
+      OCR_LANG: eng+hin+guj+mar
+    volumes:
+      - medisaarthi-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health')"]
+      interval: 10s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  medisaarthi-data:
