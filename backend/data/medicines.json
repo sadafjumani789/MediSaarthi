@@ -10,7 +10,7 @@
   },
   {
     "name": "Pantoprazole",
-    "aliases": ["पैंटोप्राज़ोल", "પેન્ટોપ્રાઝોલ", "पँटोप्राझोल", "Pan"]
+    "aliases": ["पैंटोप्राज़ोल", "પેન્ટોપ્રાઝોલ", "पँटोप्राझोल"]
   },
   {
     "name": "Cetirizine",
@@ -37,7 +37,7 @@
     "aliases": ["क्लैरिथ्रोमाइसिन", "ક્લેરિથ્રોમાયસિન", "Zoclar"]
   },
   {
-    "name": "Doxylamine + Pyridoxine + Folic Acid",
-    "aliases": ["Vomilast"]
+  "name": "Doxylamine + Pyridoxine + Folic Acid",
+  "aliases": ["Vomilast", "वोमीलास्ट"]
   }
 ]

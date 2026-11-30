@@ -129,11 +129,10 @@ def extract_days(text):
 
 
 def extract_medicine_name(text):
-    """Keep the OCR name unless an exact database name or alias is found."""
+    """Extract a known medicine name while preserving unknown OCR text."""
     cleaned = text.strip(" .,:;-")
 
-    words = cleaned.split()
-    if not words:
+    if not cleaned:
         return None, False
 
     for medicine in MEDS:
@@ -143,11 +142,12 @@ def extract_medicine_name(text):
         ]
 
         for candidate in candidates:
-            if cleaned.casefold() == candidate.casefold():
+            pattern = r"^" + re.escape(candidate) + r"(?=$|[\s\d,;:()\-])"
+
+            if re.match(pattern, cleaned, re.IGNORECASE):
                 return medicine["name"], True
 
     return cleaned, False
-
 
 
 def parse_prescription(lines):
@@ -286,7 +286,7 @@ def parse_package(lines, extra_names=()):
     mean = (sum(c for _, c in lines) / len(lines) / 100) if lines else 0
 
     def normalize(value):
-        return re.sub(r"[^a-z0-9]", "", value.lower())
+        return re.sub(r"[^\w]", "", value.lower(), flags=re.UNICODE)
 
     package_text = normalize(text)
     found = {}
@@ -354,7 +354,6 @@ def to_mg(s):
     m = STRENGTH.search(s or "")
     if not m: return None
     return float(m.group(1)) * {"mg": 1, "g": 1000, "mcg": 0.001, "µg": 0.001, "ml": 1}[m.group(2).lower()]
-
 
 
 def match(rx, packs):
